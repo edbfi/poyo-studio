@@ -17,11 +17,7 @@ export type VideoWorkflow =
   | 'image-fusion-video'
   | 'avatar-video';
 export type RegistryStatus =
-  | 'current'
-  | 'experimental'
-  | 'legacy'
-  | 'unindexed'
-  | 'excluded-initial-scope';
+  'current' | 'experimental' | 'legacy' | 'unindexed' | 'excluded-initial-scope';
 export type FieldLevel = 'essential' | 'common' | 'advanced' | 'expert';
 export type FieldKind =
   | 'text'

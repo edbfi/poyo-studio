@@ -112,11 +112,7 @@ export interface EndedSession {
   generation: number;
 }
 export type ViewerSession =
-  | LoadingSession
-  | ReadyImageSession
-  | ReadyVideoSession
-  | ErrorSession
-  | EndedSession;
+  LoadingSession | ReadyImageSession | ReadyVideoSession | ErrorSession | EndedSession;
 
 export const endedSession = (generation = 0): EndedSession => ({ status: 'ended', generation });
 export const elementToken = (value: string): ElementToken => value as ElementToken;

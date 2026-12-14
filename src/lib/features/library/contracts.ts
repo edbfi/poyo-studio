@@ -22,14 +22,7 @@ export function isExactIsoUtcInstant(value: unknown): value is string {
   return parsed.toISOString() === `${value.slice(0, -1)}${match[7] ? 'Z' : '.000Z'}`;
 }
 export type JobFilterStatus =
-  | 'all'
-  | 'queued'
-  | 'running'
-  | 'completed'
-  | 'failed'
-  | 'attention'
-  | 'stale'
-  | 'stopped';
+  'all' | 'queued' | 'running' | 'completed' | 'failed' | 'attention' | 'stale' | 'stopped';
 
 export type LibraryStatus = 'all' | 'available' | 'attention' | 'remote-only' | 'deleted';
 

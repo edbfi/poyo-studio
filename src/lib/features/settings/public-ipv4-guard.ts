@@ -4,11 +4,7 @@ export interface PublicIpv4GuardSettings {
 }
 
 export type PublicIpv4StatusState =
-  | 'guard-disabled'
-  | 'protected'
-  | 'blocked'
-  | 'unavailable'
-  | 'misconfigured';
+  'guard-disabled' | 'protected' | 'blocked' | 'unavailable' | 'misconfigured';
 
 export interface PublicIpv4StatusDto {
   state: PublicIpv4StatusState;
