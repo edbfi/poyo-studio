@@ -1,12 +1,7 @@
 export type RegistrySourceStatus = 'available' | 'unavailable' | 'contradictory' | 'unstructured';
 
 export type RegistrySourceCategory =
-  | 'index'
-  | 'model'
-  | 'catalog'
-  | 'operations'
-  | 'pricing'
-  | 'audit-only';
+  'index' | 'model' | 'catalog' | 'operations' | 'pricing' | 'audit-only';
 
 export interface RegistrySourceSpec {
   id: string;

@@ -49,13 +49,7 @@ export interface MediaToolsReadinessDto {
 }
 
 export type MediaSanitizationCategory =
-  | 'exif'
-  | 'iptc'
-  | 'xmp'
-  | 'photoshop-8bim'
-  | 'color-profile'
-  | 'container-tags'
-  | 'chapters';
+  'exif' | 'iptc' | 'xmp' | 'photoshop-8bim' | 'color-profile' | 'container-tags' | 'chapters';
 
 export type MediaSanitizationNotAppliedReason = 'preference-disabled' | 'tools-unavailable';
 

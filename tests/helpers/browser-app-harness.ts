@@ -14,12 +14,7 @@ const startScript = join(process.cwd(), 'scripts', 'start.ts');
 
 export type BrowserMediaToolName = 'exiftool' | 'imagemagick' | 'ffmpeg' | 'ffprobe';
 export type BrowserMediaToolShimState =
-  | 'ready'
-  | 'missing'
-  | 'outdated'
-  | 'error'
-  | 'ready-then-outdated'
-  | 'runtime-error';
+  'ready' | 'missing' | 'outdated' | 'error' | 'ready-then-outdated' | 'runtime-error';
 
 export interface BrowserMediaToolShimController {
   setTool: (name: BrowserMediaToolName, state: BrowserMediaToolShimState) => Promise<void>;

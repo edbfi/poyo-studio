@@ -10,12 +10,7 @@ const sensitiveAssignment =
 const completeBase64 = /^[a-z0-9+/=_-]{128,}$/i;
 
 export type RedactedValue =
-  | null
-  | boolean
-  | number
-  | string
-  | RedactedValue[]
-  | { [key: string]: RedactedValue };
+  null | boolean | number | string | RedactedValue[] | { [key: string]: RedactedValue };
 
 export function redactString(value: string): string {
   if (completeBase64.test(value)) return '[REDACTED_BASE64]';

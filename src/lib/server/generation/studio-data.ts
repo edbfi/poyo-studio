@@ -18,8 +18,7 @@ import { ModelPreferenceRepository } from '../registry/preferences-repository';
 import { readMediaPrivacySettings } from '../settings/media-privacy-settings';
 
 type StudioRegistryEntry =
-  | (typeof IMAGE_REGISTRY_ENTRIES)[number]
-  | (typeof VIDEO_REGISTRY_ENTRIES)[number];
+  (typeof IMAGE_REGISTRY_ENTRIES)[number] | (typeof VIDEO_REGISTRY_ENTRIES)[number];
 
 export function storedJobEntry(
   entries: readonly StudioRegistryEntry[],
