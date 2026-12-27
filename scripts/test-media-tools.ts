@@ -42,7 +42,7 @@ function runKind(
     stdout: 'inherit',
     stderr: 'inherit'
   });
-  return result.exitCode;
+  return result.exitCode ?? 1;
 }
 
 const imageExitCode = runKind('image', readiness.imageReady, ['exiftool', 'imagemagick']);

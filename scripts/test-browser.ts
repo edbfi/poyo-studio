@@ -23,7 +23,7 @@ const build = Bun.spawnSync({
   stdout: 'inherit',
   stderr: 'inherit'
 });
-if (build.exitCode !== 0) process.exit(build.exitCode);
+if (build.exitCode !== 0) process.exit(build.exitCode ?? 1);
 
 const files =
   mode === 'all' ? [...suites.e2e, './tests/security/browser-security.browser.ts'] : suites[mode];
@@ -33,7 +33,7 @@ for (const file of files) {
     stdout: 'inherit',
     stderr: 'inherit'
   });
-  if (result.exitCode !== 0) process.exit(result.exitCode);
+  if (result.exitCode !== 0) process.exit(result.exitCode ?? 1);
 }
 
 if (mode === 'all') {
@@ -42,5 +42,5 @@ if (mode === 'all') {
     stdout: 'inherit',
     stderr: 'inherit'
   });
-  if (result.exitCode !== 0) process.exit(result.exitCode);
+  if (result.exitCode !== 0) process.exit(result.exitCode ?? 1);
 }
