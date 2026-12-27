@@ -76,7 +76,7 @@ interface BrowserOwnerDependencies extends BrowserProcessControl {
 }
 
 interface ProcessSnapshotCommandResult {
-  exitCode: number;
+  exitCode: number | null;
   stdout: Uint8Array;
   stderr: Uint8Array;
 }
