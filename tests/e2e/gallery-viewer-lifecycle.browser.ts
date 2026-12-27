@@ -283,6 +283,7 @@ test('GalleryViewer retains selected media nodes and state when newer full-histo
       const rect = selected.getBoundingClientRect();
       return (
         viewport?.getAttribute('data-zoom-mode') === 'actual' &&
+        selected.getAnimations().length === 0 &&
         Math.abs(rect.width - selected.naturalWidth) < 1 &&
         Math.abs(rect.height - selected.naturalHeight) < 1
       );

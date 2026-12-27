@@ -2080,6 +2080,8 @@ test('Gallery production video pauses once before each production-owned exit det
           originalPause();
         };
         element.muted = true;
+        // Keep the short clip playing until the exit gesture reaches the viewer.
+        element.loop = true;
         element.currentTime = Math.min(element.duration / 2, element.duration - 0.05);
         await element.play();
         (
