@@ -12,7 +12,7 @@ const routeChecks = [
   ['/studio/video', 'Video Studio'],
   ['/jobs', 'Jobs'],
   ['/gallery', 'Gallery'],
-  ['/models', 'seedream-5.0-pro'],
+  ['/models', '<code>seedream-5.0-pro</code>'],
   ['/presets', 'Presets'],
   ['/settings', 'Settings'],
   ['/settings/diagnostics', 'Diagnostics']

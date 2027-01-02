@@ -231,6 +231,28 @@ describe('public IPv4 lookup and enforcement', () => {
     }
   });
 
+  test('a failed check blocks its own generation but not the monitoring of other jobs', async () => {
+    let available = true;
+    let release: (() => void) | undefined;
+    const setup = await service(async () => {
+      if (available) return new Response('1.1.1.1');
+      await new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      throw new TypeError('provider down');
+    });
+    setup.value.saveSettings({ enabled: true, homeIpv4: '8.8.4.4' });
+    await setup.value.assertPoyoRequestAllowed('status');
+    available = false;
+    const submission = setup.value.assertPoyoRequestAllowed('submit');
+    await expect(setup.value.assertPoyoRequestAllowed('status')).resolves.toBeUndefined();
+    release?.();
+    await expect(submission).rejects.toMatchObject({
+      technicalCode: 'public_ipv4_guard_unavailable'
+    });
+    await expect(setup.value.assertPoyoRequestAllowed('status')).resolves.toBeUndefined();
+  });
+
   test('disabled skips lookup, matching blocks, and a different current address allows', async () => {
     let calls = 0;
     let current = '8.8.4.4';

@@ -483,10 +483,10 @@ function applyCleanup(): void {
               </div>
               <p class="mt-2 text-sm leading-6 text-muted-foreground">
                 This is an exact known-IP comparison, not a VPN detector. When enabled, the server
-                checks its own outbound public IPv4 immediately before each generation or upload,
-                and blocks it if the address matches the saved home address. Status and balance
-                checks are blocked too, but can rely on a check up to a minute old. Result downloads
-                and the public price list are not covered.
+                looks up its own outbound public IPv4 again for each generation and upload, and
+                blocks it if the address matches the saved home address. Status and balance checks
+                are blocked too, but can rely on a check up to a minute old. Result downloads and
+                the public price list are not covered.
               </p>
               {#if publicIpv4Status.state === 'misconfigured'}
                 <p
@@ -499,7 +499,7 @@ function applyCleanup(): void {
               {/if}
             </div>
             <div class="text-right text-xs">
-              <p class="text-muted-foreground">Current server outbound IPv4</p>
+              <p class="text-muted-foreground">Last checked server IPv4</p>
               <p class="mt-1 font-mono font-semibold">
                 {publicIpv4Status.currentIpv4 ??
                   (publicIpv4Status.checkedAt ? 'Unavailable' : 'Not checked')}
@@ -568,8 +568,8 @@ function applyCleanup(): void {
             <span>
               <strong>Block Poyo requests on the saved home IPv4</strong>
               <span class="mt-1 block text-xs leading-5 text-muted-foreground">
-                If the address check is unavailable while enabled, the server fails closed before
-                contacting Poyo. Save a valid address before enabling.
+                Blocks generations, uploads, and status and balance checks, also when the address
+                can’t be checked. Save a valid address before enabling.
               </span>
             </span>
           </label>

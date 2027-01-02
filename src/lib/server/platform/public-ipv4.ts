@@ -185,7 +185,6 @@ export class PublicIpv4Service {
   }
 
   private async observe(refresh: boolean, enforcement: boolean): Promise<CachedObservation> {
-    if (this.inFlight) return this.inFlight;
     const now = this.now();
     const current = this.cache;
     const enforcementFresh =
@@ -198,8 +197,15 @@ export class PublicIpv4Service {
     ) {
       return current;
     }
+    if (this.inFlight) return this.inFlight;
     this.inFlight = this.performLookup().then((result) => {
-      this.cache = result;
+      // A failed check blocks its own generation or upload, not the monitoring of other paid jobs.
+      const keepRecentSuccess =
+        enforcement &&
+        result.kind === 'failure' &&
+        this.cache?.kind === 'success' &&
+        this.cache.expiresAtMs >= this.now();
+      if (!keepRecentSuccess) this.cache = result;
       return result;
     });
     try {
@@ -223,17 +229,9 @@ export class PublicIpv4Service {
     // With the guard off, only an explicit refresh may contact the lookup provider.
     const observation =
       refresh || configuration.settings.enabled ? await this.observe(refresh, false) : this.cache;
-    if (!observation) {
-      return {
-        state: 'guard-disabled',
-        currentIpv4: null,
-        checkedAt: null,
-        availability: 'unavailable'
-      };
-    }
     return publicIpv4Status(configuration.settings, {
-      currentIpv4: observation.kind === 'success' ? observation.ipv4 : null,
-      checkedAt: new Date(observation.checkedAtMs).toISOString()
+      currentIpv4: observation?.kind === 'success' ? observation.ipv4 : null,
+      checkedAt: observation ? new Date(observation.checkedAtMs).toISOString() : null
     });
   }
 

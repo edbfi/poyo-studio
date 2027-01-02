@@ -54,17 +54,20 @@ let tone = $derived<'neutral' | 'success' | 'danger' | 'warning'>(
         </a>
         {#if compact}
           <span class="truncate font-mono text-[0.6875rem] text-foreground">
-            {status.currentIpv4 ?? 'No address'}
+            {status.currentIpv4 ?? (status.checkedAt ? 'No address' : 'Not checked')}
           </span>
         {/if}
       </div>
       {#if !compact}
         <p class="mt-1 truncate font-mono text-[0.6875rem] text-foreground">
-          {status.currentIpv4 ?? 'Address not available'}
+          {status.currentIpv4 ??
+            (status.checkedAt ? 'Address not available' : 'Address not checked')}
         </p>
-        <p class="mt-0.5 truncate text-[0.625rem] text-muted-foreground">
-          {status.checkedAt ? `Checked ${dateTimeLabel(status.checkedAt)}` : 'Not checked'}
-        </p>
+        {#if status.checkedAt}
+          <p class="mt-0.5 truncate text-[0.625rem] text-muted-foreground">
+            Checked {dateTimeLabel(status.checkedAt)}
+          </p>
+        {/if}
       {/if}
     </div>
     <button
