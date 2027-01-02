@@ -1,14 +1,144 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 128 128"
+  viewBox="0 0 512 512"
   role="img"
-  aria-labelledby="title desc"
+  aria-labelledby="poyo-studio-2-t poyo-studio-2-d"
 >
-  <title id="title">Poyo Local Studio logo</title>
-  <desc id="desc">A blue media frame nested inside a dark local studio tile.</desc>
-  <rect width="128" height="128" rx="26" fill="#202228" />
-  <path d="M34 31h48a15 15 0 0 1 15 15v20A15 15 0 0 1 82 81H52v16H34V31Z" fill="#6ea5ff" />
-  <path d="M51 48h28a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H51V48Z" fill="#202228" />
-  <path d="m84 78 18 11-18 11V78Z" fill="#f5f7fa" />
-  <circle cx="31" cy="97" r="6" fill="#f5f7fa" />
+  <title id="poyo-studio-2-t">poyo-studio</title>
+  <desc id="poyo-studio-2-d">Painter's palette whose thumb hole is a play button.</desc>
+  <defs>
+    <clipPath id="poyo-studio-2-c">
+      <path d="M347.1 36 476 164.9 476 347.1 347.1 476 164.9 476 36 347.1 36 164.9 164.9 36Z" />
+    </clipPath>
+  </defs>
+  <path
+    d="M357.9 10 502 154.1 502 357.9 357.9 502 154.1 502 10 357.9 10 154.1 154.1 10Z"
+    fill="#1D2836"
+  />
+  <path
+    d="M355.4 16 496 156.6 496 355.4 355.4 496 156.6 496 16 355.4 16 156.6 156.6 16Z"
+    fill="#DDA23E"
+  />
+  <path
+    d="M350.4 28 484 161.6 484 350.4 350.4 484 161.6 484 28 350.4 28 161.6 161.6 28Z"
+    fill="#1D2836"
+  />
+  <path
+    d="M347.1 36 476 164.9 476 347.1 347.1 476 164.9 476 36 347.1 36 164.9 164.9 36Z"
+    fill="#F3E9D2"
+  />
+  <g clip-path="url(#poyo-studio-2-c)">
+    <path
+      d="M256 256 276.6 -163.5 317.6 -159.5ZM256 256 358.1 -151.4 397.5 -139.4ZM256 256 435.6 -123.7 471.9 -104.2ZM256 256 506.2 -81.3 538.1 -55.2ZM256 256 567.2 -26.1 593.3 5.8ZM256 256 616.2 40.1 635.7 76.4ZM256 256 651.4 114.5 663.4 153.9ZM256 256 671.5 194.4 675.5 235.4ZM256 256 675.5 276.6 671.5 317.6ZM256 256 663.4 358.1 651.4 397.5ZM256 256 635.7 435.6 616.2 471.9ZM256 256 593.3 506.2 567.2 538.1ZM256 256 538.1 567.2 506.2 593.3ZM256 256 471.9 616.2 435.6 635.7ZM256 256 397.5 651.4 358.1 663.4ZM256 256 317.6 671.5 276.6 675.5ZM256 256 235.4 675.5 194.4 671.5ZM256 256 153.9 663.4 114.5 651.4ZM256 256 76.4 635.7 40.1 616.2ZM256 256 5.8 593.3 -26.1 567.2ZM256 256 -55.2 538.1 -81.3 506.2ZM256 256 -104.2 471.9 -123.7 435.6ZM256 256 -139.4 397.5 -151.4 358.1ZM256 256 -159.5 317.6 -163.5 276.6ZM256 256 -163.5 235.4 -159.5 194.4ZM256 256 -151.4 153.9 -139.4 114.5ZM256 256 -123.7 76.4 -104.2 40.1ZM256 256 -81.3 5.8 -55.2 -26.1ZM256 256 -26.1 -55.2 5.8 -81.3ZM256 256 40.1 -104.2 76.4 -123.7ZM256 256 114.5 -139.4 153.9 -151.4ZM256 256 194.4 -159.5 235.4 -163.5Z"
+      fill="#A9CFC6"
+    />
+    <path
+      d="M256 110C360 110 430 176 430 250C430 306 392 322 356 314C322 306 300 322 312 350C324 384 300 404 256 404C152 404 82 336 82 256C82 176 152 110 256 110Z"
+      fill="#DDA23E"
+      stroke="#1D2836"
+      stroke-width="8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <path
+      d="M110 250C112 190 160 142 226 134"
+      fill="none"
+      stroke="#E8C478"
+      stroke-width="7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle
+      cx="160"
+      cy="222"
+      r="25"
+      fill="#96323A"
+      stroke="#1D2836"
+      stroke-width="7"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <circle
+      cx="232"
+      cy="170"
+      r="25"
+      fill="#3E8F8D"
+      stroke="#1D2836"
+      stroke-width="7"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <circle
+      cx="318"
+      cy="176"
+      r="25"
+      fill="#F3E9D2"
+      stroke="#1D2836"
+      stroke-width="7"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <circle
+      cx="374"
+      cy="236"
+      r="25"
+      fill="#1D2836"
+      stroke="#1D2836"
+      stroke-width="7"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <circle
+      cx="168"
+      cy="308"
+      r="25"
+      fill="#B67C26"
+      stroke="#1D2836"
+      stroke-width="7"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <path
+      d="M236 262L286 292L236 322Z"
+      fill="#1D2836"
+      stroke="#1D2836"
+      stroke-width="10"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <g transform="rotate(38 340 330)">
+      <rect
+        x="326"
+        y="230"
+        width="26"
+        height="170"
+        rx="8"
+        fill="#96323A"
+        stroke="#1D2836"
+        stroke-width="8"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+      <rect
+        x="324"
+        y="206"
+        width="30"
+        height="30"
+        rx="2"
+        fill="#F3E9D2"
+        stroke="#1D2836"
+        stroke-width="8"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+      <path
+        d="M324 206C320 170 332 150 340 132C348 150 358 170 354 206Z"
+        fill="#3E8F8D"
+        stroke="#1D2836"
+        stroke-width="8"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+    </g>
+  </g>
 </svg>

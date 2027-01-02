@@ -1,6 +1,6 @@
 // Production entry: `bun scripts/start.ts`, which is what the `start` script runs. Run it directly:
 // under `bun run start` one Ctrl+C reaches it twice and the second one skips the drain (see the
-// README). SvelteKit 3 has no runtime ORIGIN, and the official Bun adapter treats a request as
+// docs). SvelteKit 3 has no runtime ORIGIN, and the official Bun adapter treats a request as
 // HTTPS unless a trusted proxy names the scheme. This loopback listener is that proxy: it owns the
 // public port, reaches the adapter over a private Unix socket, and overwrites the adapter's
 // protocol and host headers with its own origin on every request, so client-supplied values are

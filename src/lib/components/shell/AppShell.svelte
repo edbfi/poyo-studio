@@ -238,7 +238,7 @@ afterNavigate(() => {
         href="/"
       >
         <img
-          src="/poyo-local-studio-logo.svg"
+          src="/poyo-local-studio-logo-small.svg"
           alt=""
           class="size-9 shrink-0"
           width="36"
