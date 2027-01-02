@@ -199,7 +199,13 @@ export class PublicIpv4Service {
       return current;
     }
     this.inFlight = this.performLookup().then((result) => {
-      this.cache = result;
+      // A failed check blocks its own generation or upload, not the monitoring of other paid jobs.
+      const keepRecentSuccess =
+        enforcement &&
+        result.kind === 'failure' &&
+        this.cache?.kind === 'success' &&
+        this.cache.expiresAtMs >= this.now();
+      if (!keepRecentSuccess) this.cache = result;
       return result;
     });
     try {
@@ -219,10 +225,13 @@ export class PublicIpv4Service {
         availability: 'unavailable'
       };
     }
-    const observation = await this.observe(options.refresh === true, false);
+    const refresh = options.refresh === true;
+    // With the guard off, only an explicit refresh may contact the lookup provider.
+    const observation =
+      refresh || configuration.settings.enabled ? await this.observe(refresh, false) : this.cache;
     return publicIpv4Status(configuration.settings, {
-      currentIpv4: observation.kind === 'success' ? observation.ipv4 : null,
-      checkedAt: new Date(observation.checkedAtMs).toISOString()
+      currentIpv4: observation?.kind === 'success' ? observation.ipv4 : null,
+      checkedAt: observation ? new Date(observation.checkedAtMs).toISOString() : null
     });
   }
 
@@ -233,7 +242,13 @@ export class PublicIpv4Service {
     }
     const settings = configuration.settings;
     if (!settings.enabled) return;
-    const observation = await this.observe(false, true);
+    // Generations and uploads wait for a new lookup, or join one already running (two seconds at
+    // most). Status and balance checks may reuse a recent one: they are frequent, and a single
+    // failed lookup stops the monitoring of a paid job.
+    const mayReuse = operation === 'status' || operation === 'balance';
+    const lookup = await this.observe(!mayReuse, true);
+    // The cache still holds a recent success if the check of another request just failed.
+    const observation = mayReuse && this.cache ? this.cache : lookup;
     if (observation.kind !== 'success') {
       throw publicIpv4GuardError(operation, 'unavailable');
     }

@@ -131,7 +131,7 @@ export function publicIpv4Status(
 ): PublicIpv4StatusDto {
   if (!observation.currentIpv4) {
     return {
-      state: 'unavailable',
+      state: settings.enabled ? 'unavailable' : 'guard-disabled',
       currentIpv4: null,
       checkedAt: observation.checkedAt,
       availability: 'unavailable'

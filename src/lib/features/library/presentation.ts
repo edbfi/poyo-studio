@@ -183,11 +183,11 @@ export function attentionDescription(
       return 'IP guard paused monitoring. Remote processing may still continue; correct the network or Settings, then refresh status.';
     }
     if (ipGuardReason === 'unavailable') {
-      return 'Poyo was not contacted because the server could not verify its public IPv4. Refresh IP status or review Settings, then create a new run.';
+      return 'The generation was not sent to Poyo because the server could not verify its public IPv4. Refresh IP status or review Settings, then create a new run.';
     }
     return ipGuardReason === 'misconfigured'
-      ? 'Poyo was not contacted because the saved IP guard settings are invalid. Disable or correct the guard in Settings, then create a new run.'
-      : 'Poyo was not contacted. Change networks or update the IP guard in Settings, then create a new run.';
+      ? 'The generation was not sent to Poyo because the saved IP guard settings are invalid. Disable or correct the guard in Settings, then create a new run.'
+      : 'The generation was not sent to Poyo. Change networks or update the IP guard in Settings, then create a new run.';
   }
   if (attentionCode === 'submission_unknown')
     return 'The submission outcome is unknown; retrying could spend credits twice.';

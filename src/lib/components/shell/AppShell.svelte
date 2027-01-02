@@ -175,7 +175,7 @@ function closeMobileMore(): void {
 
 function markPublicIpv4Unavailable(): void {
   publicIpv4Status = {
-    state: 'unavailable',
+    state: publicIpv4Status.state === 'guard-disabled' ? 'guard-disabled' : 'unavailable',
     currentIpv4: null,
     checkedAt: new Date().toISOString(),
     availability: 'unavailable'

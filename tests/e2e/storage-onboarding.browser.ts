@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite';
 import { expect, setDefaultTimeout, test } from 'bun:test';
-import { chromium, type Page } from 'playwright';
+import { chromium, type Locator, type Page } from 'playwright';
 import { SettingsRepository } from '../../src/lib/server/settings/settings-repository';
 import { startBrowserAppHarness } from '../helpers/browser-app-harness';
 import {
@@ -57,6 +57,12 @@ async function waitForPersistedJobState(
   throw new Error(failureMessage);
 }
 
+async function waitForInputValue(input: Locator, expected: string): Promise<void> {
+  const deadline = Date.now() + 10_000;
+  while (Date.now() < deadline && (await input.inputValue()) !== expected) await Bun.sleep(25);
+  expect(await input.inputValue()).toBe(expected);
+}
+
 async function continueThroughAppearanceAndDefaults(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('heading', { name: 'Choose your appearance' }).waitFor();
@@ -80,9 +86,35 @@ async function expectNoLegacyStorageLanguage(page: Page): Promise<void> {
   expect(text).not.toMatch(/operating-system|keychain|credential backend/i);
 }
 
+/** A blocked status check must not suggest a second paid run for a generation Poyo accepted. */
+async function expectAcceptedGenerationKeepsMonitoringGuidance(
+  harness: BrowserHarness,
+  page: Page
+): Promise<void> {
+  const refreshIp = async (ipv4: string) => {
+    harness.mock.setPublicIpv4(ipv4);
+    const response = await page.request.post(`${harness.url}/api/public-ipv4`, {
+      headers: { origin: harness.url, 'sec-fetch-site': 'same-origin' },
+      data: {}
+    });
+    expect(response.ok()).toBe(true);
+  };
+  harness.mock.queueOutcome('held');
+  await page.goto(`${harness.url}/studio/image`);
+  const inspector = page.locator('#parameter-inspector');
+  await inspector.getByRole('tab', { name: /^Prompt/ }).click();
+  await inspector.getByRole('textbox', { name: /^Prompt/ }).fill('Accepted generation fixture');
+  await page.getByRole('button', { name: 'Generate image' }).click();
+  await page.getByRole('heading', { name: 'Poyo is generating' }).waitFor();
+  await refreshIp('1.1.1.1');
+  await page.getByRole('heading', { name: 'Blocked by IP guard' }).waitFor();
+  await page.getByText(/Monitoring is paused\. Poyo may still be processing/).waitFor();
+  await refreshIp('9.9.9.9');
+}
+
 async function exercisePublicIpv4Guard(harness: BrowserHarness, page: Page): Promise<void> {
   await page.getByText('IP guard off', { exact: true }).filter({ visible: true }).waitFor();
-  expect(await page.getByText('8.8.4.4', { exact: true }).count()).toBeGreaterThan(0);
+  expect(harness.mock.ipRequests).toHaveLength(0);
   await Promise.all([
     page.waitForURL('**/settings#public-ip-guard'),
     page.getByRole('link', { name: 'Configure exact IP guard' }).filter({ visible: true }).click()
@@ -95,7 +127,7 @@ async function exercisePublicIpv4Guard(harness: BrowserHarness, page: Page): Pro
   expect(await page.getByRole('button', { name: 'Save address' }).isDisabled()).toBe(true);
 
   await page.getByRole('button', { name: 'Use current IP' }).click();
-  expect(await input.inputValue()).toBe('8.8.4.4');
+  await waitForInputValue(input, '8.8.4.4');
   await page.getByRole('button', { name: 'Save address' }).click();
   await page.getByText('Home public IPv4 saved.', { exact: true }).waitFor();
   const toggle = page.getByLabel('Block Poyo requests on the saved home IPv4');
@@ -137,7 +169,7 @@ async function exercisePublicIpv4Guard(harness: BrowserHarness, page: Page): Pro
     .click();
   await page.getByText('9.9.9.9', { exact: true }).filter({ visible: true }).first().waitFor();
   await page.getByRole('button', { name: 'Use current IP' }).click();
-  expect(await input.inputValue()).toBe('9.9.9.9');
+  await waitForInputValue(input, '9.9.9.9');
   await input.fill('1.1.1.1');
   await page.getByText('Unsaved changes. Save this address before enabling the guard.').waitFor();
   expect(await toggle.isDisabled()).toBe(true);
@@ -189,6 +221,8 @@ async function exercisePublicIpv4Guard(harness: BrowserHarness, page: Page): Pro
   harness.mock.setPublicIpv4Unavailable(false);
   await refresh.click();
   await page.getByText('IP differs from home', { exact: true }).filter({ visible: true }).waitFor();
+
+  await expectAcceptedGenerationKeepsMonitoringGuidance(harness, page);
 
   // Finish request-count assertions before starting a job whose polling and
   // terminal balance refresh also call Poyo.

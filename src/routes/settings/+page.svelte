@@ -267,7 +267,18 @@ function setPublicIpv4GuardEnabled(event: Event): void {
 }
 
 function useCurrentPublicIpv4(): void {
-  if (publicIpv4Status.currentIpv4) homeIpv4Draft = publicIpv4Status.currentIpv4;
+  void run('public-ip-current', async () => {
+    const { status } = await request<{ status: PublicIpv4StatusDto }>(
+      '/api/public-ipv4',
+      'POST',
+      {}
+    );
+    await invalidateAll();
+    if (!status.currentIpv4) {
+      throw new Error('The public IPv4 address could not be checked. Try again or enter it.');
+    }
+    homeIpv4Draft = status.currentIpv4;
+  });
 }
 
 function clearPreview(): void {
@@ -471,25 +482,33 @@ function applyCleanup(): void {
                 </Badge>
               </div>
               <p class="mt-2 text-sm leading-6 text-muted-foreground">
-                This is an exact known-IP comparison, not a VPN detector. When enabled, the server
-                checks its own outbound public IPv4 immediately before each Poyo request and blocks
-                if it matches the saved home address.
+                This is an exact known-IP comparison, not a VPN detector. When enabled, generations
+                and uploads wait for a fresh lookup of the server's own outbound public IPv4, and
+                are blocked if it matches the saved home address. Status and balance checks are
+                blocked too, but can rely on a check up to a minute old. Result downloads and the
+                public price list are not covered.
               </p>
               {#if publicIpv4Status.state === 'misconfigured'}
                 <p
                   class="mt-3 rounded border border-warning/40 bg-warning/10 px-3 py-2 text-xs leading-5"
                   role="alert"
                 >
-                  The saved guard settings are invalid, so all Poyo requests are blocked. Disable
-                  the guard or save a valid home public IPv4.
+                  The saved guard settings are invalid, so generations, uploads, and status and
+                  balance checks are blocked. Disable the guard or save a valid home public IPv4.
                 </p>
               {/if}
             </div>
             <div class="text-right text-xs">
-              <p class="text-muted-foreground">Current server outbound IPv4</p>
+              <p class="text-muted-foreground">Last checked server IPv4</p>
               <p class="mt-1 font-mono font-semibold">
-                {publicIpv4Status.currentIpv4 ?? 'Unavailable'}
+                {publicIpv4Status.currentIpv4 ??
+                  (publicIpv4Status.checkedAt ? 'Unavailable' : 'Not checked')}
               </p>
+              {#if publicIpv4Status.checkedAt}
+                <p class="mt-1 text-muted-foreground">
+                  Checked {dateTimeLabel(publicIpv4Status.checkedAt)}
+                </p>
+              {/if}
             </div>
           </div>
 
@@ -499,6 +518,7 @@ function applyCleanup(): void {
               <input
                 id="home-public-ipv4"
                 bind:value={homeIpv4Draft}
+                readonly={pending === 'public-ip-current'}
                 inputmode="decimal"
                 autocomplete="off"
                 spellcheck="false"
@@ -512,10 +532,10 @@ function applyCleanup(): void {
               <button
                 type="button"
                 onclick={useCurrentPublicIpv4}
-                disabled={!publicIpv4Status.currentIpv4 || pending !== null}
+                disabled={publicIpv4Status.state === 'misconfigured' || pending !== null}
                 class="focus-ring min-h-10 rounded border border-border px-3 text-sm font-semibold disabled:opacity-50"
               >
-                Use current IP
+                {pending === 'public-ip-current' ? 'Checking…' : 'Use current IP'}
               </button>
               <button
                 type="button"
@@ -554,16 +574,17 @@ function applyCleanup(): void {
             <span>
               <strong>Block Poyo requests on the saved home IPv4</strong>
               <span class="mt-1 block text-xs leading-5 text-muted-foreground">
-                If the address check is unavailable while enabled, the server fails closed before
-                contacting Poyo. Save a valid address before enabling.
+                Blocks generations, uploads, and status and balance checks, also when the address
+                can’t be checked. Save a valid address before enabling.
               </span>
             </span>
           </label>
 
           <p class="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
             Exact IPv4 comparison cannot protect against a changed or dynamic home IP, IPv6 traffic,
-            lookup-provider failure, split tunnelling, or a network change in the brief interval
-            after a check.
+            lookup-provider failure, split tunnelling, or a network change after a check. The
+            address is looked up at api.ipify.org: automatically while the guard is on, otherwise
+            only when you ask.
           </p>
         </section>
 

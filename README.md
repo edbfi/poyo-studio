@@ -49,7 +49,7 @@ Automatic retries are off. If you turn them on, one generation can become up to 
 ## Privacy
 
 - **Poyo.ai** gets your API key, prompts, settings and the files you use as input. Deleting something here doesn't delete it there.
-- **api.ipify.org** sees your public IP address while you use the app, even with the optional [IP guard](docs/setup.md#ip-guard) off.
+- **api.ipify.org** sees your public IP address when you ask the app to check it, and while the optional [IP guard](docs/setup.md#ip-guard) is on.
 - There is no telemetry or analytics.
 
 Location and other metadata stay in the files you upload, unless you install the [cleanup tools](docs/setup.md#metadata-in-uploads).
