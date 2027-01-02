@@ -245,19 +245,26 @@ describe('public IPv4 lookup and enforcement', () => {
     await setup.value.assertPoyoRequestAllowed('status');
     available = false;
     const submission = setup.value.assertPoyoRequestAllowed('submit');
-    await expect(setup.value.assertPoyoRequestAllowed('status')).resolves.toBeUndefined();
+    const monitoring = setup.value.assertPoyoRequestAllowed('status');
     release?.();
+    await expect(monitoring).resolves.toBeUndefined();
     await expect(submission).rejects.toMatchObject({
       technicalCode: 'public_ipv4_guard_unavailable'
     });
     await expect(setup.value.assertPoyoRequestAllowed('status')).resolves.toBeUndefined();
   });
 
-  test('monitoring waits for a running check instead of reusing an earlier failure', async () => {
+  test.each([
+    ['failure', null],
+    ['home address', '8.8.4.4']
+  ])('monitoring waits for a running check instead of an earlier %s', async (_name, first) => {
     let calls = 0;
     const setup = await service(async () => {
       calls += 1;
-      if (calls === 1) throw new TypeError('provider down');
+      if (calls === 1) {
+        if (first) return new Response(first);
+        throw new TypeError('provider down');
+      }
       await Bun.sleep(5);
       return new Response('1.1.1.1');
     });

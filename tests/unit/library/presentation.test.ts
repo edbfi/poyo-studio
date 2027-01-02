@@ -76,7 +76,7 @@ describe('jobs and library presentation contracts', () => {
 
   test('distinguishes submission-blocked from poll-blocked IP guard guidance', () => {
     expect(attentionDescription('ip_guard_blocked', 'unavailable')).toContain(
-      'Poyo was not contacted'
+      'The generation was not sent to Poyo'
     );
     expect(attentionDescription('ip_guard_blocked', 'unavailable', true)).toContain(
       'IP guard paused monitoring'

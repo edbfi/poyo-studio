@@ -185,6 +185,7 @@ export class PublicIpv4Service {
   }
 
   private async observe(refresh: boolean, enforcement: boolean): Promise<CachedObservation> {
+    if (this.inFlight) return this.inFlight;
     const now = this.now();
     const current = this.cache;
     const enforcementFresh =
@@ -193,12 +194,10 @@ export class PublicIpv4Service {
       !refresh &&
       current &&
       current.expiresAtMs >= now &&
-      (current.kind === 'success' || !this.inFlight) &&
       (!enforcement || current.kind === 'failure' || enforcementFresh)
     ) {
       return current;
     }
-    if (this.inFlight) return this.inFlight;
     this.inFlight = this.performLookup().then((result) => {
       // A failed check blocks its own generation or upload, not the monitoring of other paid jobs.
       const keepRecentSuccess =
@@ -246,7 +245,9 @@ export class PublicIpv4Service {
     // Generations and uploads always get a new lookup. Status and balance checks may reuse a recent
     // one: they are frequent, and a single failed lookup stops the monitoring of a paid job.
     const mayReuse = operation === 'status' || operation === 'balance';
-    const observation = await this.observe(!mayReuse, true);
+    const lookup = await this.observe(!mayReuse, true);
+    // The cache still holds a recent success if the check of another request just failed.
+    const observation = mayReuse && this.cache ? this.cache : lookup;
     if (observation.kind !== 'success') {
       throw publicIpv4GuardError(operation, 'unavailable');
     }
