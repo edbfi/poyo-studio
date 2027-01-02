@@ -1,0 +1,51 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512"
+  role="img"
+  aria-labelledby="poyo-studio-2-small-t poyo-studio-2-small-d"
+>
+  <title id="poyo-studio-2-small-t">poyo-studio</title>
+  <desc id="poyo-studio-2-small-d"></desc>
+  <defs>
+    <clipPath id="poyo-studio-2-small-c">
+      <path d="M347.1 36 476 164.9 476 347.1 347.1 476 164.9 476 36 347.1 36 164.9 164.9 36Z" />
+    </clipPath>
+  </defs>
+  <path
+    d="M357.9 10 502 154.1 502 357.9 357.9 502 154.1 502 10 357.9 10 154.1 154.1 10Z"
+    fill="#1D2836"
+  />
+  <path
+    d="M355.4 16 496 156.6 496 355.4 355.4 496 156.6 496 16 355.4 16 156.6 156.6 16Z"
+    fill="#DDA23E"
+  />
+  <path
+    d="M350.4 28 484 161.6 484 350.4 350.4 484 161.6 484 28 350.4 28 161.6 161.6 28Z"
+    fill="#1D2836"
+  />
+  <path
+    d="M347.1 36 476 164.9 476 347.1 347.1 476 164.9 476 36 347.1 36 164.9 164.9 36Z"
+    fill="#3E8F8D"
+  />
+  <g clip-path="url(#poyo-studio-2-small-c)">
+    <path
+      d="M256 110C360 110 430 176 430 250C430 306 392 322 356 314C322 306 300 322 312 350C324 384 300 404 256 404C152 404 82 336 82 256C82 176 152 110 256 110Z"
+      fill="#DDA23E"
+      stroke="#1D2836"
+      stroke-width="16"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <circle cx="166" cy="212" r="30" fill="#96323A" />
+    <circle cx="256" cy="168" r="30" fill="#F3E9D2" />
+    <circle cx="350" cy="212" r="30" fill="#3E8F8D" />
+    <path
+      d="M214 250L292 298L214 346Z"
+      fill="#1D2836"
+      stroke="#1D2836"
+      stroke-width="8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>
