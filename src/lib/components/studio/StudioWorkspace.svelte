@@ -2818,7 +2818,7 @@ onMount(() => {
             {submissionUnknown
               ? 'This request will not be submitted again automatically because doing so could spend credits twice.'
               : activeJob.attentionCode === 'ip_guard_blocked'
-                ? activeJob.poyoTaskId
+                ? activeJob.poyoTaskId || activeJob.failureDomain === 'poll'
                   ? 'Monitoring is paused. Poyo may still be processing the accepted task; correct the network or Settings, then refresh status from the job page.'
                   : activeJob.ipGuardReason === 'unavailable'
                     ? 'The generation was not sent to Poyo because the server could not verify its public IPv4. Refresh IP status or review Settings, then create a new run.'
