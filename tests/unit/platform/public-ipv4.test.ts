@@ -253,6 +253,22 @@ describe('public IPv4 lookup and enforcement', () => {
     await expect(setup.value.assertPoyoRequestAllowed('status')).resolves.toBeUndefined();
   });
 
+  test('monitoring waits for a running check instead of reusing an earlier failure', async () => {
+    let calls = 0;
+    const setup = await service(async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError('provider down');
+      await Bun.sleep(5);
+      return new Response('1.1.1.1');
+    });
+    setup.value.saveSettings({ enabled: true, homeIpv4: '8.8.4.4' });
+    await setup.value.status({ refresh: true });
+    const submission = setup.value.assertPoyoRequestAllowed('submit');
+    await expect(setup.value.assertPoyoRequestAllowed('status')).resolves.toBeUndefined();
+    await expect(submission).resolves.toBeUndefined();
+    expect(calls).toBe(2);
+  });
+
   test('disabled skips lookup, matching blocks, and a different current address allows', async () => {
     let calls = 0;
     let current = '8.8.4.4';

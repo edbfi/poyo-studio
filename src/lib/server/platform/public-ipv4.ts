@@ -193,6 +193,7 @@ export class PublicIpv4Service {
       !refresh &&
       current &&
       current.expiresAtMs >= now &&
+      (current.kind === 'success' || !this.inFlight) &&
       (!enforcement || current.kind === 'failure' || enforcementFresh)
     ) {
       return current;

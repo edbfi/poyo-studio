@@ -482,11 +482,11 @@ function applyCleanup(): void {
                 </Badge>
               </div>
               <p class="mt-2 text-sm leading-6 text-muted-foreground">
-                This is an exact known-IP comparison, not a VPN detector. When enabled, the server
-                looks up its own outbound public IPv4 again for each generation and upload, and
-                blocks it if the address matches the saved home address. Status and balance checks
-                are blocked too, but can rely on a check up to a minute old. Result downloads and
-                the public price list are not covered.
+                This is an exact known-IP comparison, not a VPN detector. When enabled, generations
+                and uploads wait for a fresh lookup of the server's own outbound public IPv4, and
+                are blocked if it matches the saved home address. Status and balance checks are
+                blocked too, but can rely on a check up to a minute old. Result downloads and the
+                public price list are not covered.
               </p>
               {#if publicIpv4Status.state === 'misconfigured'}
                 <p
@@ -513,6 +513,7 @@ function applyCleanup(): void {
               <input
                 id="home-public-ipv4"
                 bind:value={homeIpv4Draft}
+                readonly={pending === 'public-ip-current'}
                 inputmode="decimal"
                 autocomplete="off"
                 spellcheck="false"

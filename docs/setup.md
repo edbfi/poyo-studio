@@ -40,7 +40,7 @@ Turn on automatic retries in Settings, and choose 1 to 5 extra attempts. The def
 Turn this on in Settings to block generations, uploads, and status and balance checks while your public IPv4 address is the home address you saved, for example when a VPN is off. They are also blocked if the address can't be checked.
 
 > [!WARNING]
-> The guard has gaps. Each generation and upload gets a new check, but status and balance checks can rely on one up to a minute old. Requests can still go out if a VPN drops after the check. Downloads of results and the price list are never blocked. It doesn't notice IPv6 traffic or a home address that has changed.
+> The guard has gaps. Generations and uploads wait for a fresh check, but status and balance checks can rely on one up to a minute old. Requests can still go out if a VPN drops after the check. Downloads of results and the price list are never blocked. It doesn't notice IPv6 traffic or a home address that has changed.
 
 The app looks up your address at `api.ipify.org`. With the guard off, it does so only when you select the refresh button beside the address or Use current IP in Settings.
 
