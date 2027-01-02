@@ -1,4 +1,5 @@
 <script lang="ts">
+// Biome's formatter is off for this file: it inserts whitespace that changes the rendered page.
 import { untrack } from 'svelte';
 import AppIcon from '#lib/components/ui/AppIcon.svelte';
 import Badge from '#lib/components/ui/Badge.svelte';

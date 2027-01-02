@@ -1,4 +1,5 @@
 <script lang="ts">
+// Biome's formatter is off for this file: it inserts whitespace that changes the rendered page.
 import { onMount, tick } from 'svelte';
 import GalleryViewer from '#lib/components/gallery/GalleryViewer.svelte';
 import MediaPreview from '#lib/components/library/MediaPreview.svelte';

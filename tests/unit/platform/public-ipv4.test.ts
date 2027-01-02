@@ -75,7 +75,7 @@ describe('public IPv4 lookup and enforcement', () => {
       seen.push({ input: String(input), init });
       return new Response('8.8.4.4\n');
     });
-    await expect(setup.value.status()).resolves.toMatchObject({
+    await expect(setup.value.status({ refresh: true })).resolves.toMatchObject({
       currentIpv4: '8.8.4.4',
       state: 'guard-disabled'
     });
@@ -143,6 +143,7 @@ describe('public IPv4 lookup and enforcement', () => {
       await gate;
       return new Response('8.8.4.4');
     });
+    setup.value.saveSettings({ enabled: true, homeIpv4: '1.1.1.1' });
 
     const normal = setup.value.status();
     while (calls === 0) await Bun.sleep(1);
@@ -186,6 +187,48 @@ describe('public IPv4 lookup and enforcement', () => {
       currentIpv4: null
     });
     expect(calls).toBe(3);
+  });
+
+  test('with the guard off, only an explicit refresh looks up the address', async () => {
+    let now = 0;
+    let calls = 0;
+    const setup = await service(
+      async () => {
+        calls += 1;
+        return new Response('8.8.4.4');
+      },
+      { now: () => now }
+    );
+    await expect(setup.value.status()).resolves.toEqual({
+      state: 'guard-disabled',
+      currentIpv4: null,
+      checkedAt: null,
+      availability: 'unavailable'
+    });
+    expect(calls).toBe(0);
+    await setup.value.status({ refresh: true });
+    now = 24 * 60 * 60_000;
+    await expect(setup.value.status()).resolves.toMatchObject({
+      state: 'guard-disabled',
+      currentIpv4: '8.8.4.4',
+      checkedAt: '1970-01-01T00:00:00.000Z'
+    });
+    expect(calls).toBe(1);
+  });
+
+  test('generations and uploads never rely on an earlier address check', async () => {
+    let current = '1.1.1.1';
+    const setup = await service(async () => new Response(current));
+    setup.value.saveSettings({ enabled: true, homeIpv4: '8.8.4.4' });
+    for (const operation of ['submit', 'upload_url', 'upload_base64', 'upload_stream'] as const) {
+      current = '1.1.1.1';
+      await setup.value.status({ refresh: true });
+      current = '8.8.4.4';
+      await expect(setup.value.assertPoyoRequestAllowed('status')).resolves.toBeUndefined();
+      await expect(setup.value.assertPoyoRequestAllowed(operation)).rejects.toMatchObject({
+        technicalCode: 'public_ipv4_guard_match'
+      });
+    }
   });
 
   test('disabled skips lookup, matching blocks, and a different current address allows', async () => {

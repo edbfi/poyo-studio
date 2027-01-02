@@ -362,8 +362,10 @@ const setupStepLabels: Record<SetupStep, string> = {
           Files and credentials stay behind the local server, never in browser storage.
         </li>
         <li class="flex items-center gap-2">
-          <AppIcon name="sparkles" size={16} class="text-muted-foreground" />
-          There is no telemetry; network requests occur only for explicit Poyo operations.
+          <AppIcon name="sparkles" size={16} class="shrink-0 text-muted-foreground" />
+          There is no telemetry. The app contacts Poyo for your account, generations, results and
+          prices, and looks up your public IP address only when you ask or while the optional IP
+          guard is on.
         </li>
       </ul>
     {:else if step === 'location'}

@@ -1,7 +1,10 @@
 <script lang="ts">
 import AppIcon from '#lib/components/ui/AppIcon.svelte';
 import Badge from '#lib/components/ui/Badge.svelte';
-import LinkButton from '#lib/components/ui/LinkButton.svelte';
+import { dateLabel } from '#lib/features/library/presentation.js';
+import type { PageData } from './$types';
+
+let { data }: { data: PageData } = $props();
 </script>
 
 <svelte:head>
@@ -18,55 +21,55 @@ import LinkButton from '#lib/components/ui/LinkButton.svelte';
           Model catalogue
         </h2>
         <p class="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Public model IDs, workflow variants, media roles and documentation conflicts will be
-          reviewed here.
+          The models and workflows you can choose in the studios, as documented by Poyo on
+          {dateLabel(data.registry.verifiedAt)}.
         </p>
       </div>
-      <Badge tone="neutral">Registry not loaded</Badge>
+      <Badge tone="neutral">
+        {data.models.length}
+        {data.models.length === 1 ? 'entry' : 'entries'}
+      </Badge>
     </div>
 
-    <div class="mt-5 flex flex-col gap-2 border-y border-border py-3 sm:flex-row">
-      <form action="/models" method="GET" class="relative min-w-0 flex-1">
-        <label for="model-search" class="sr-only">Search models</label>
-        <AppIcon
-          name="search"
-          size={16}
-          class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
-        />
-        <input
-          id="model-search"
-          name="q"
-          type="search"
-          class="focus-ring h-9 w-full rounded-[var(--radius)] border border-input bg-background pr-3 pl-9 text-sm"
-          placeholder="Search name, provider, model ID or workflow"
-        >
-      </form>
-      <button
-        type="button"
-        class="focus-ring inline-flex min-h-9 items-center justify-center gap-2 rounded-[var(--radius)] border border-border bg-background px-3 text-sm font-semibold shadow-[var(--shadow-xs)]"
+    <form action="/models" method="GET" class="relative mt-5 border-y border-border py-3">
+      <label for="model-search" class="sr-only">Search models</label>
+      <AppIcon
+        name="search"
+        size={16}
+        class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+      />
+      <input
+        id="model-search"
+        name="q"
+        type="search"
+        value={data.query}
+        class="focus-ring h-9 w-full rounded-[var(--radius)] border border-input bg-background pr-3 pl-9 text-sm"
+        placeholder="Search name, provider, model ID or workflow"
       >
-        <AppIcon name="filters" size={16} />
-        Filters
-      </button>
-    </div>
+    </form>
 
-    <div class="py-12 sm:py-16">
-      <div class="mx-auto max-w-xl text-center">
-        <div
-          class="mx-auto grid size-11 place-items-center rounded-lg bg-muted text-muted-foreground"
-        >
-          <AppIcon name="models" size={21} />
-        </div>
-        <h3 class="mt-4 text-base font-semibold">The local model registry is unavailable</h3>
-        <p class="mt-2 font-serif text-base leading-7 text-muted-foreground">
-          Models will appear only after their workflow, inputs, validation, payload adapter and
-          documentation sources have been audited.
-        </p>
-        <LinkButton href="/settings/diagnostics" variant="outline" class="mt-5">
-          Open registry diagnostics
-          <AppIcon name="arrow-right" size={16} />
-        </LinkButton>
-      </div>
-    </div>
+    {#if data.models.length}
+      <ul class="list-none divide-y divide-border p-0">
+        {#each data.models as model (model.key)}
+          <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold">{model.displayName}</h3>
+              <p class="mt-1 text-xs break-words text-muted-foreground">
+                {model.provider}
+                · <code>{model.publicModelId}</code>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <Badge tone={model.modality === 'image' ? 'info' : 'experimental'}>
+                {model.modality}
+              </Badge>
+              <Badge tone="neutral">{model.workflow}</Badge>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="py-12 text-center text-sm text-muted-foreground">No models match this search.</p>
+    {/if}
   </section>
 </div>

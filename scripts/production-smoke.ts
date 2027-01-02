@@ -12,7 +12,7 @@ const routeChecks = [
   ['/studio/video', 'Video Studio'],
   ['/jobs', 'Jobs'],
   ['/gallery', 'Gallery'],
-  ['/models', 'Models'],
+  ['/models', 'seedream-5.0-pro'],
   ['/presets', 'Presets'],
   ['/settings', 'Settings'],
   ['/settings/diagnostics', 'Diagnostics']
@@ -242,8 +242,17 @@ try {
   if (removedLibrary.status !== 404 || removedLibrary.headers.get('location') !== null) {
     throw new Error('Removed Library route forwarded instead of returning a plain 404.');
   }
-  if (mock.ipRequests.length === 0) {
-    throw new Error('Production smoke did not resolve public IPv4 through the loopback fixture.');
+  if (mock.ipRequests.length !== 0) {
+    throw new Error('Browsing with the IP guard off looked up the public IPv4 address.');
+  }
+  const ipRefresh = await fetch(new URL('/api/public-ipv4', url), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', origin: new URL(url).origin },
+    body: '{}',
+    signal: AbortSignal.timeout(requestTimeoutMs)
+  });
+  if (!ipRefresh.ok || mock.ipRequests.length !== 1) {
+    throw new Error('An explicit refresh did not look up public IPv4 through the fixture.');
   }
   assertServerRunning('during the checks');
 

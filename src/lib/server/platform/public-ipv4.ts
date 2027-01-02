@@ -219,7 +219,18 @@ export class PublicIpv4Service {
         availability: 'unavailable'
       };
     }
-    const observation = await this.observe(options.refresh === true, false);
+    const refresh = options.refresh === true;
+    // With the guard off, only an explicit refresh may contact the lookup provider.
+    const observation =
+      refresh || configuration.settings.enabled ? await this.observe(refresh, false) : this.cache;
+    if (!observation) {
+      return {
+        state: 'guard-disabled',
+        currentIpv4: null,
+        checkedAt: null,
+        availability: 'unavailable'
+      };
+    }
     return publicIpv4Status(configuration.settings, {
       currentIpv4: observation.kind === 'success' ? observation.ipv4 : null,
       checkedAt: new Date(observation.checkedAtMs).toISOString()
@@ -233,7 +244,10 @@ export class PublicIpv4Service {
     }
     const settings = configuration.settings;
     if (!settings.enabled) return;
-    const observation = await this.observe(false, true);
+    // Generations and uploads always get a new lookup. Status and balance checks may reuse a recent
+    // one: they are frequent, and a single failed lookup stops the monitoring of a paid job.
+    const mayReuse = operation === 'status' || operation === 'balance';
+    const observation = await this.observe(!mayReuse, true);
     if (observation.kind !== 'success') {
       throw publicIpv4GuardError(operation, 'unavailable');
     }
