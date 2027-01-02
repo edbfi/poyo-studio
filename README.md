@@ -19,6 +19,9 @@
 
 Create images and videos with [Poyo.ai](https://poyo.ai) from an app on your own computer. It follows each generation, downloads the results and keeps them in a gallery you can search. It is not an official Poyo.ai client.
 
+> [!IMPORTANT]
+> **Retired.** Use [Siluet](https://github.com/edbfi/siluet) instead. Poyo Local Studio gets no more updates or security fixes. Your library doesn't move to Siluet, but its pictures and videos stay in the `data` folder.
+
 <p align="center">
   <img src="docs/images/preview.gif" alt="A prompt is entered in Image Studio, the estimated cost appears, and the finished picture joins the gallery." width="830">
 </p>
