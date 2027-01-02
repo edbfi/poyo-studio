@@ -6,7 +6,7 @@ Set variables in the environment or in a `.env` file in the project folder, then
 
 Enter the key during setup or later in Settings. It is stored unencrypted in `data/secrets/poyo-api-key`, and is never sent back to the browser. On Linux and macOS, only your user can read the file.
 
-To keep it out of the data folder, set `POYO_API_KEY` instead. It then takes priority, and the key can't be changed in the app.
+To keep it out of the data folder, set `POYO_API_KEY` instead. Remove a saved key in Settings first: while the variable is set, the app can't change or remove it.
 
 ## Data
 
@@ -21,15 +21,15 @@ Turn on automatic retries in Settings, and choose 1 to 5 extra attempts. The def
 | What happened | Automatic retry |
 | --- | --- |
 | The generation failed or was cancelled at Poyo.ai | Yes, even if the attempt was charged |
-| Poyo.ai rejected the request | Yes |
+| Poyo.ai clearly rejected the request | Yes |
 | The job finished, but its output is unusable | Yes, even if some files arrived |
-| It is unclear whether Poyo.ai received the request | No |
+| It is unclear whether Poyo.ai accepted the request, such as after a timeout | No |
 | A status check or a download failed | No |
 
 - **To stop:** use Stop future retries in the studio or on the job's page. An attempt already sent can still finish and be charged.
 - **Turning retries off** stops all pending ones for good. Turning them on again doesn't bring them back.
 - **Changing the limit** only affects new generations.
-- **Retrying by hand** in Activity starts a new paid job, after you confirm. This works even with automatic retries off.
+- **Retrying by hand** in Activity starts a new paid job, after you confirm. This works even with automatic retries off. With them on, the new job gets its own full set of retries.
 - **Retrying a failed download** costs nothing. It doesn't generate again.
 
 > [!WARNING]
@@ -37,9 +37,10 @@ Turn on automatic retries in Settings, and choose 1 to 5 extra attempts. The def
 
 ## IP guard
 
-Turn this on in Settings to block all Poyo.ai requests while your public IPv4 address is the home address you saved, for example when a VPN drops. Requests are also blocked if the address can't be checked.
+Turn this on in Settings to block generations, uploads, and status and balance checks while your public IPv4 address is the home address you saved, for example when a VPN is off. They are also blocked if the address can't be checked.
 
-It only compares that one address. It doesn't notice IPv6 traffic or a home address that has changed.
+> [!WARNING]
+> The guard has gaps. A check counts for up to a minute, so requests can still go out just after a VPN drops. Downloads of results and the price list are never blocked. It doesn't notice IPv6 traffic or a home address that has changed.
 
 The app looks up your address at `api.ipify.org` even when the guard is off.
 
@@ -52,7 +53,7 @@ Install these tools to remove location, device and author details from local fil
 | Images | [ExifTool](https://exiftool.org) 13.55+ and [ImageMagick](https://imagemagick.org) 7.1+ |
 | Videos | ExifTool 13.55+, and [FFmpeg](https://ffmpeg.org) with ffprobe 8.1+ |
 
-Restart the app and reload the page. Settings shows which tools it found. Without them, files are uploaded with their metadata. Files given as a web address are never cleaned.
+Restart the app and reload the page. Settings shows which tools it found. Without them, files are uploaded with their metadata. Files given as a web address are never cleaned. Cleanup doesn't change what can be seen or heard in the file.
 
 ## Server
 
@@ -62,24 +63,26 @@ Change these only if the defaults don't suit you:
 | --- | --- | --- |
 | `HOST` | the address to listen on, `127.0.0.1` or `::1` | `127.0.0.1` |
 | `PORT` | the port to listen on | `3000` |
-| `ORIGIN` | not needed; if set, it must match the listening address exactly | none |
+| `ORIGIN` | not needed; if set, it must be the app's exact address, such as `http://127.0.0.1:3000` | none |
 | `BODY_SIZE_LIMIT` | the largest request body | `101M` |
 | `SHUTDOWN_TIMEOUT` | seconds that open requests get to finish when stopping | `1` |
 | `CONNECTION_IDLE_TIMEOUT` | seconds before an idle connection closes, at most 255; `0` for never | `10` |
 
-Other addresses are refused, so the app can't be opened to your network.
+Any other `HOST` is refused, so the app can't be opened to your network. With `::1`, open `http://[::1]:3000`.
 
 Start it with `bun scripts/start.ts`, not `bun run start`, which can pass on one Ctrl+C twice and stop the app before open requests finish.
 
 ## Models
 
-The Models page lists every model with its limits and a link to Poyo.ai's documentation. Audio input must be a web address, as local audio can't be uploaded.
+Choose a model in Image Studio or Video Studio. Audio input must be a web address, as local audio can't be uploaded.
 
 To check whether Poyo.ai has changed its models, without generating anything:
 
 ```sh
 bun run registry:audit:network
 ```
+
+This misses new models that are only in Poyo.ai's [model catalog](https://api.poyo.ai/v1/catalog/models?service_type=generate&limit=100), so look there too.
 
 To update the list:
 
@@ -90,4 +93,4 @@ To update the list:
 
 ## Development
 
-Run `bun run dev` and open <http://127.0.0.1:5173>. The tests need no API key and send no paid requests.
+Run `bun run dev` and open <http://127.0.0.1:5173>. `bun run test` needs no API key and sends no paid requests.

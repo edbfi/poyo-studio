@@ -37,7 +37,7 @@ bun scripts/start.ts
 
 Open <http://127.0.0.1:3000> and follow the setup. Use this address, not `localhost`, or changes can't be saved.
 
-Only this computer can reach the app. Everything it stores is in the `data` folder.
+Only this computer can reach the app. Your media, history and API key are in the `data` folder.
 
 ## Cost
 
@@ -49,7 +49,7 @@ Automatic retries are off. If you turn them on, one generation can become up to 
 ## Privacy
 
 - **Poyo.ai** gets your API key, prompts, settings and the files you use as input. Deleting something here doesn't delete it there.
-- **api.ipify.org** is asked for your public IP address while you use the app, for the optional [IP guard](docs/setup.md#ip-guard).
+- **api.ipify.org** sees your public IP address while you use the app, even with the optional [IP guard](docs/setup.md#ip-guard) off.
 - There is no telemetry or analytics.
 
 Location and other metadata stay in the files you upload, unless you install the [cleanup tools](docs/setup.md#metadata-in-uploads).
