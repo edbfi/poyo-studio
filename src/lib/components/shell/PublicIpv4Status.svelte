@@ -53,7 +53,10 @@ let tone = $derived<'neutral' | 'success' | 'danger' | 'warning'>(
           <Badge {tone} class="max-w-full truncate">{label}</Badge>
         </a>
         {#if compact}
-          <span class="truncate font-mono text-[0.6875rem] text-foreground">
+          <span
+            class="truncate font-mono text-[0.6875rem] text-foreground"
+            title={status.checkedAt ? `Checked ${dateTimeLabel(status.checkedAt)}` : undefined}
+          >
             {status.currentIpv4 ?? (status.checkedAt ? 'No address' : 'Not checked')}
           </span>
         {/if}

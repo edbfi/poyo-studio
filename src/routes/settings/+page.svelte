@@ -504,6 +504,11 @@ function applyCleanup(): void {
                 {publicIpv4Status.currentIpv4 ??
                   (publicIpv4Status.checkedAt ? 'Unavailable' : 'Not checked')}
               </p>
+              {#if publicIpv4Status.checkedAt}
+                <p class="mt-1 text-muted-foreground">
+                  Checked {dateTimeLabel(publicIpv4Status.checkedAt)}
+                </p>
+              {/if}
             </div>
           </div>
 

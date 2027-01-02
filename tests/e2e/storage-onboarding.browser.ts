@@ -86,6 +86,32 @@ async function expectNoLegacyStorageLanguage(page: Page): Promise<void> {
   expect(text).not.toMatch(/operating-system|keychain|credential backend/i);
 }
 
+/** A blocked status check must not suggest a second paid run for a generation Poyo accepted. */
+async function expectAcceptedGenerationKeepsMonitoringGuidance(
+  harness: BrowserHarness,
+  page: Page
+): Promise<void> {
+  const refreshIp = async (ipv4: string) => {
+    harness.mock.setPublicIpv4(ipv4);
+    const response = await page.request.post(`${harness.url}/api/public-ipv4`, {
+      headers: { origin: harness.url, 'sec-fetch-site': 'same-origin' },
+      data: {}
+    });
+    expect(response.ok()).toBe(true);
+  };
+  harness.mock.queueOutcome('held');
+  await page.goto(`${harness.url}/studio/image`);
+  const inspector = page.locator('#parameter-inspector');
+  await inspector.getByRole('tab', { name: /^Prompt/ }).click();
+  await inspector.getByRole('textbox', { name: /^Prompt/ }).fill('Accepted generation fixture');
+  await page.getByRole('button', { name: 'Generate image' }).click();
+  await page.getByRole('heading', { name: 'Poyo is generating' }).waitFor();
+  await refreshIp('1.1.1.1');
+  await page.getByRole('heading', { name: 'Blocked by IP guard' }).waitFor();
+  await page.getByText(/Monitoring is paused\. Poyo may still be processing/).waitFor();
+  await refreshIp('9.9.9.9');
+}
+
 async function exercisePublicIpv4Guard(harness: BrowserHarness, page: Page): Promise<void> {
   await page.getByText('IP guard off', { exact: true }).filter({ visible: true }).waitFor();
   expect(harness.mock.ipRequests).toHaveLength(0);
@@ -195,6 +221,8 @@ async function exercisePublicIpv4Guard(harness: BrowserHarness, page: Page): Pro
   harness.mock.setPublicIpv4Unavailable(false);
   await refresh.click();
   await page.getByText('IP differs from home', { exact: true }).filter({ visible: true }).waitFor();
+
+  await expectAcceptedGenerationKeepsMonitoringGuidance(harness, page);
 
   // Finish request-count assertions before starting a job whose polling and
   // terminal balance refresh also call Poyo.

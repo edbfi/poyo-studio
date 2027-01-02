@@ -242,8 +242,9 @@ export class PublicIpv4Service {
     }
     const settings = configuration.settings;
     if (!settings.enabled) return;
-    // Generations and uploads always get a new lookup. Status and balance checks may reuse a recent
-    // one: they are frequent, and a single failed lookup stops the monitoring of a paid job.
+    // Generations and uploads wait for a new lookup, or join one already running (two seconds at
+    // most). Status and balance checks may reuse a recent one: they are frequent, and a single
+    // failed lookup stops the monitoring of a paid job.
     const mayReuse = operation === 'status' || operation === 'balance';
     const lookup = await this.observe(!mayReuse, true);
     // The cache still holds a recent success if the check of another request just failed.
