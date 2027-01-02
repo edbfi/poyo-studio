@@ -53,7 +53,7 @@ Install these tools to remove location, device and author details from local fil
 | Images | [ExifTool](https://exiftool.org) 13.55+ and [ImageMagick](https://imagemagick.org) 7.1+ |
 | Videos | ExifTool 13.55+, and [FFmpeg](https://ffmpeg.org) with ffprobe 8.1+ |
 
-Restart the app and reload the page. Settings shows which tools it found. Without them, files are uploaded with their metadata. Files given as a web address are never cleaned. Cleanup doesn't change what can be seen or heard in the file.
+Restart the app and reload the page. Settings shows which tools it found, and lets you turn cleanup off. Without the tools or with cleanup off, files are uploaded with their metadata. With both in place, a file that can't be cleaned is refused. Files given as a web address are never cleaned. Cleanup doesn't change what can be seen or heard in the file.
 
 ## Server
 
@@ -64,7 +64,7 @@ Change these only if the defaults don't suit you:
 | `HOST` | the address to listen on, `127.0.0.1` or `::1` | `127.0.0.1` |
 | `PORT` | the port to listen on | `3000` |
 | `ORIGIN` | not needed; if set, it must be the app's exact address, such as `http://127.0.0.1:3000` | none |
-| `BODY_SIZE_LIMIT` | the largest request body | `101M` |
+| `BODY_SIZE_LIMIT` | the largest request body, such as `200M`; `Infinity` for no limit | `101M` |
 | `SHUTDOWN_TIMEOUT` | seconds that open requests get to finish when stopping | `1` |
 | `CONNECTION_IDLE_TIMEOUT` | seconds before an idle connection closes, at most 255; `0` for never | `10` |
 
